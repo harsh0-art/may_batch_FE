@@ -12,17 +12,17 @@ const ApiCalling = () => {
         calling()
     } , [])
 
-    // useEffect(()=>{
-    //     async function calling(){
-    //         let resp = await axios.get('https://may-batch-be.onrender.com/api/restaurants' , {
-    //           headers:{
-    //             Authorization: `JWT ${localStorage.getItem("token")}`
-    //           }
-    //         });
-    //         setAllRestaurantArr(resp.data);
-    //     }
-    //     calling()
-    // } , [])
+    useEffect(()=>{
+        async function calling(){
+            let resp = await axios.get('https://may-batch-be.onrender.com/api/restaurants' , {
+              headers:{
+                Authorization: `JWT ${localStorage.getItem("token")}`
+              }
+            });
+            setAllRestaurantArr(resp.data);
+        }
+        calling()
+    } , [])
 
   return allRestaurantArr;
 }
